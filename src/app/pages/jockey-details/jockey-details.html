@@ -1,0 +1,74 @@
+<div class="container">
+  @if (loading()) {
+  <p>Loading jockey details...</p>
+  } @else { @if (jockey()) {
+  <h2>{{ jockey()!.name }}</h2>
+
+  <div class="rank">
+    <label>Rank:</label>
+    <input
+      type="number"
+      min="1"
+      max="10"
+      [value]="rank()"
+      (input)="onRankChange($any($event.target).value)"
+    />
+    <button (click)="saveRank()" [disabled]="savingRank()">Save</button>
+  </div>
+
+  <h3>Races participated</h3>
+
+  @if (raceResults().length > 0) {
+  <table class="race-table">
+    <thead>
+      <tr>
+        <th>Position</th>
+        <th>Horse</th>
+        <th>Jockey</th>
+        <th>Trainer</th>
+        <th>Distance Beaten</th>
+        <th>Time Beaten</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (result of raceResults(); track result.id) {
+      <tr>
+        <td colspan="7">
+          <a [routerLink]="['/races', result.raceId]">{{ result.raceName }}</a>
+          <p>
+            Date: {{ result.raceDate | date }}
+            {{ getRaceTime(result.raceTime) | date : "shortTime" }}
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td>{{ result.finishingPosition }}</td>
+        <td>{{ result.horse }}</td>
+        <td>{{ result.jockeyName }}</td>
+        <td>{{ result.trainer }}</td>
+        <td>
+          @if(result.finishingPosition > 1) {
+          <span>{{ result.distanceBeaten }}</span> }
+        </td>
+        <td>
+          @if(result.finishingPosition > 1) {
+          <span>{{ result.timeBeaten }}</span>
+          }
+        </td>
+
+        <td>
+          <a [routerLink]="['/jockeys', result.jockeyId]">View jockey</a>
+        </td>
+      </tr>
+
+      }
+    </tbody>
+  </table>
+
+  } @else {
+  <p>No races found for this jockey.</p>
+  } } @else {
+  <p>Jockey not found.</p>
+  } }
+</div>

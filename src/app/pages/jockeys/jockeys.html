@@ -1,0 +1,22 @@
+<div class="container">
+  <h2>All Jockeys</h2>
+
+  @if (loading()) {
+  <p>Loading jockeys...</p>
+  } @else { @if (jockeys().length > 0) {
+
+  <ul class="jockey-list">
+    @for (jockey of jockeys(); track jockey.id) {
+    <li>
+      <a [routerLink]="['/jockeys', jockey.id]">{{ jockey.name }}</a>
+      @if (jockey.rank) {
+      <span> Rank: {{ jockey.rank }}</span>
+      }
+    </li>
+    }
+  </ul>
+
+  } @else {
+  <p>No jockeys available.</p>
+  } }
+</div>

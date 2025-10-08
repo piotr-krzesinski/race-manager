@@ -1,0 +1,49 @@
+<div class="container">
+  <!-- Ranked Jockeys -->
+  <section>
+    <h2>Top Ranked Jockeys</h2>
+
+    @if (loadingJockeys()) {
+    <p>Loading jockeys...</p>
+    } @else { @if (jockeys().length > 0) {
+    <ul class="jockey-list">
+      @for (jockey of jockeys(); track jockey.id) {
+      <li>
+        <a [routerLink]="['/jockeys', jockey.id]">{{ jockey.name }}</a>
+        @if (jockey.rank) {
+        <span> Rank: {{ jockey.rank }}</span>
+        }
+      </li>
+      }
+    </ul>
+
+    } @else {
+    <p>No ranked jockeys available.</p>
+    } }
+  </section>
+
+  <hr />
+
+  <!-- Latest Races -->
+  <section>
+    <h2>Latest Races</h2>
+
+    @if (loadingRaces()) {
+    <p>Loading races...</p>
+    } @else { @if (races().length > 0) {
+    <ul>
+      @for (race of races(); track race.id) {
+      <li>
+        <a [routerLink]="['/races', race.id]">{{ race.name }}</a>
+        <span>
+          – {{ race.raceDate | date : "mediumDate" }} at
+          {{ race.raceTime }}</span
+        >
+      </li>
+      }
+    </ul>
+    } @else {
+    <p>No recent races found.</p>
+    } }
+  </section>
+</div>

@@ -1,0 +1,49 @@
+.container {
+  max-width: 80%;
+  margin: 2rem auto;
+
+  .rank {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+
+    input {
+      width: 60px;
+      text-align: center;
+    }
+
+    button {
+      background-color: #1976d2;
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+
+      &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+.race-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+.race-table th,
+.race-table td {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #ddd;
+  text-align: left;
+}
+.race-table th {
+  background-color: #2196f3;
+  color: white;
+}
+.race-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}

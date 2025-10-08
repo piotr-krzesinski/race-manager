@@ -1,0 +1,85 @@
+<div class="container">
+  @if (loading()) {
+  <p>Loading race details...</p>
+  } @else if (race()) {
+  <h2>{{ race()!.name }}</h2>
+  <p>{{ race()!.raceDate | date }} at {{ race()!.raceTime }}</p>
+  <p>Racecourse: {{ race()!.racecourse }}</p>
+  <p>Distance: {{ race()!.distance }} meters</p>
+
+  <h3>Results</h3>
+  <table class="race-table">
+    <thead>
+      <tr>
+        <th>Position</th>
+        <th>Horse</th>
+        <th>Jockey</th>
+        <th>Trainer</th>
+        <th>Distance Beaten</th>
+        <th>Time Beaten</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (result of results(); track result.id) {
+      <tr>
+        <td>{{ result.finishingPosition }}</td>
+        <td>{{ result.horse }}</td>
+        <td>{{ result.jockeyName }}</td>
+        <td>{{ result.trainer }}</td>
+        <td>
+          @if(result.finishingPosition > 1) {
+          <span>{{ result.distanceBeaten }}</span> }
+        </td>
+        <td>
+          @if(result.finishingPosition > 1) {
+          <span>{{ result.timeBeaten }}</span>
+          }
+        </td>
+
+        <td>
+          <a [routerLink]="['/jockeys', result.jockeyId]">View jockey</a>
+        </td>
+      </tr>
+      <tr>
+        <td colspan="7">
+          <div class="notes">
+            <h4>Notes</h4>
+
+            @if (result.notes.length > 0) { @for (note of result.notes; track
+            note.id) {
+            <p>
+              {{ note.content }}
+              <button (click)="openEditModal(result, note)">Edit</button>
+              <button (click)="deleteNote(result, note)">Delete</button>
+            </p>
+            } } @else {
+            <p>No notes yet.</p>
+            }
+
+            <button (click)="openAddModal(result)">Add Note</button>
+          </div>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+
+  } @else {
+  <p>Race not found.</p>
+  }
+
+  <!-- Add/Edit Note Modal -->
+  <div class="modal" [class.show]="modalVisible()">
+    <div class="modal-content">
+      <h3>{{ editingNote ? "Edit Note" : "Add Note" }}</h3>
+      <textarea
+        [value]="currentNote()"
+        (input)="onNoteChange($any($event.target).value)"
+      ></textarea>
+
+      <button (click)="saveModal()">Save</button>
+      <button (click)="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
